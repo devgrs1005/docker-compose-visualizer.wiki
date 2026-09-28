@@ -43,14 +43,14 @@ Effective Config shows the merged result of a project's Compose files, resolved 
 
 - **Files:** the base file, override files, and files pulled in with `include:`. Choose the base file and overrides in the toolbar.
 - **Profiles:** pick which profiles to include. A profile set in `COMPOSE_PROFILES` in `.env` is selected for you.
-- **Where a value comes from:** each service and resource shows a chip naming the file that defines it.
+- **Where a value comes from:** every resolved value - not just each service or resource - shows a chip naming the file that supplies it, with a note for what it replaced, down to each field of a nested value such as `deploy.resources.limits`.
 - **`COMPOSE_FILE`:** a `COMPOSE_FILE` in a `.env` above the open file selects the files, so monorepos and non-standard names work.
 - **Choices are remembered** per project and file once you make them.
 - If `docker compose config` fails, the plugin shows the error and, where it can, the file and key that caused it.
 
 ## Edit (license required)
 
-- **Edit dialog:** click a service to edit image, environment, mounts, dependencies, and networks in a form. Changes are written into your existing YAML file, and comments and formatting are preserved.
+- **Edit dialog:** click a service to edit it in a tabbed form (General, Environment, Mounts, Connections, Runtime), covering image, environment, mounts, dependencies, networks, healthcheck, resource limits, and profiles. Changes are written into your existing YAML file, and comments and formatting are preserved. In Effective Config, each field shows a chip naming the file it saves to, and greyed rows for values another file already supplies.
 - **Fallback editor:** fields the dialog does not cover are edited in a generic editor.
 - **Add, attach, detach, and delete** services, networks, volumes, configs, and secrets from the canvas. Detaching a resource from one service does not affect other services. Deleting a resource removes it everywhere and asks first if it is still in use.
 - **New file:** File > New creates a Compose file with a starter service.
@@ -70,6 +70,7 @@ Viewing the canvas, the warnings, and Effective Config is free. Editing requires
 - An override file in a subfolder is not paired with a Compose file in a parent folder. Use `COMPOSE_FILE` in a `.env` instead.
 - With several override files found by name, their order is not configurable.
 - Renaming a service does not update `volumes_from`, `links`, or `network_mode` references in other files.
+- Giving a service its first value for a field it has never had, while it exists only through `include:`, can produce a file some Docker Compose versions reject. Editing a field the service already has is not affected.
 
 ## Support and feedback
 
